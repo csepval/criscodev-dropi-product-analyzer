@@ -1,0 +1,57 @@
+name: CrisCodev Project Memory Check
+
+on:
+  pull_request:
+    branches:
+      - main
+      - develop
+      - developer
+  push:
+    branches:
+      - main
+      - develop
+      - developer
+  workflow_dispatch:
+
+jobs:
+  cpm-validate:
+    name: Validar Memoria y Seguridad CPM
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Ejecutar validación CPM
+        id: validate
+        shell: bash
+        run: |
+          BASE_ARG=""
+          if [ "${{ github.event_name }}" = "pull_request" ] && [ -n "${{ github.event.pull_request.base.sha }}" ]; then
+            BASE_ARG="--base ${{ github.event.pull_request.base.sha }}"
+          elif [ "${{ github.event_name }}" = "push" ] && [ -n "${{ github.event.before }}" ] && [ "${{ github.event.before }}" != "0000000000000000000000000000000000000000" ]; then
+            BASE_ARG="--base ${{ github.event.before }}"
+          fi
+
+          echo "Ejecutando: node scripts/validate.mjs $BASE_ARG"
+          set +e
+          node scripts/validate.mjs $BASE_ARG | tee cpm-report.txt
+          EXIT_CODE=${PIPESTATUS[0]}
+          set -e
+
+          {
+            echo "## Resultado CrisCodev Project Memory (CPM)"
+            echo '```text'
+            cat cpm-report.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          rm -f cpm-report.txt
+          exit "$EXIT_CODE"

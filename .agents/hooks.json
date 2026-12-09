@@ -1,0 +1,34 @@
+{
+  "cpm-session-start": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./hooks/cpm-session-start.mjs",
+        "timeout": 10
+      }
+    ]
+  },
+  "cpm-change-tracker": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file|write_to_file|replace_file_content|multi_replace_file_content|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./hooks/cpm-post-tool.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "cpm-stop-guard": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./hooks/cpm-stop.mjs",
+        "timeout": 15
+      }
+    ]
+  }
+}

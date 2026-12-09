@@ -1,0 +1,138 @@
+{
+  "cpmVersion": "1.0.0",
+  "role": "project",
+  "project": {
+    "id": "criscodev-dropi-product-analyzer",
+    "name": "CrisCodev Dropi Product Analyzer",
+    "stack": [
+      "node.js",
+      "typescript",
+      "html",
+      "javascript",
+      "postgresql",
+      "json",
+      "python",
+      "exceljs",
+      "playwright-core"
+    ]
+  },
+  "initialized": true,
+  "installedAt": "2026-12-07T19:31:40Z",
+  "updatedAt": "2026-12-09T13:42:25Z",
+  "source": {
+    "repository": "csepval/criscodev-project-template",
+    "standard": "CrisCodev Project Memory"
+  },
+  "hooks": {
+    "enabled": true,
+    "sessionStart": true,
+    "postToolUse": true,
+    "stopGuard": true,
+    "maxPromptsPerSession": 2
+  },
+  "validation": {
+    "level": "standard",
+    "warnOnCodeChangesWithoutDocs": true,
+    "failOnCodeChangesWithoutDocs": false,
+    "failOnPlaceholdersWhenInitialized": true,
+    "failOnSecrets": true,
+    "failOnInvalidReferences": true
+  },
+  "exclusions": [
+    "node_modules/**",
+    ".git/**",
+    "dist/**",
+    "build/**",
+    ".next/**",
+    ".astro/**",
+    ".vercel/**",
+    ".output/**",
+    "coverage/**",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "*.lock",
+    "*.png",
+    "*.jpg",
+    "*.jpeg",
+    "*.webp",
+    "*.svg",
+    "*.ico",
+    "*.pdf",
+    "*.woff",
+    "*.woff2",
+    "src/data/chatgpt_profile/**",
+    "src/data/copilot_profile/**"
+  ],
+  "knowledgeFiles": [
+    "docs/knowledge/PROJECT_CONTEXT.md",
+    "docs/knowledge/ARCHITECTURE.md",
+    "docs/knowledge/BUSINESS_RULES.md",
+    "docs/knowledge/DATABASE.md",
+    "docs/knowledge/INTEGRATIONS.md",
+    "docs/knowledge/DECISIONS.md",
+    "docs/knowledge/LESSONS_LEARNED.md",
+    "docs/knowledge/CURRENT_STATE.md",
+    "docs/knowledge/ROADMAP.md",
+    "docs/knowledge/DEPLOYMENT.md",
+    "docs/knowledge/HANDOVER.md"
+  ],
+  "managedFiles": {
+    "AGENTS.md": {
+      "strategy": "merge-block",
+      "sha256": "b285278a5ce3fd7c58669506011b8ed9d7c4c2eed37d29fc9957bbda1068863a"
+    },
+    ".agents/hooks.json": {
+      "strategy": "merge-json",
+      "sha256": "37c527360fee875390bf7f1133afb980e376551850ab919562b1c77afb768ed8"
+    },
+    ".agents/hooks/cpm-hook-lib.mjs": {
+      "strategy": "copy",
+      "sha256": "fa2a96bf685793f2a4a215db5006e3d43c21dcacf71f1a8bec7ff4a24fdad8ae"
+    },
+    ".agents/hooks/cpm-session-start.mjs": {
+      "strategy": "copy",
+      "sha256": "0f0d2135ae0242b356cbde3809eb07dc7f5184efab073c328905b8aae0422f6d"
+    },
+    ".agents/hooks/cpm-post-tool.mjs": {
+      "strategy": "copy",
+      "sha256": "5cdeb2eb196a36e70e377c4eec100af8343374ac099fe97a29011a7750ce3185"
+    },
+    ".agents/hooks/cpm-stop.mjs": {
+      "strategy": "copy",
+      "sha256": "d6668a58d56e1731bc75af54d17cdc8bca38220f4b1baa09bc973e23a11d3af6"
+    },
+    ".agents/skills/cpm-init/SKILL.md": {
+      "strategy": "copy",
+      "sha256": "4c7b47243e28e9543f72e21be861191667f029dd1982e567545d543b5d99efed"
+    },
+    ".agents/skills/cpm-sync/SKILL.md": {
+      "strategy": "copy",
+      "sha256": "45cc026323f9e37e8778f9c262f264b9ee29fb863ba9c09852c9590cee46e98b"
+    },
+    ".agents/skills/cpm-audit/SKILL.md": {
+      "strategy": "copy",
+      "sha256": "a1e31bbaf8bcdb3fb65f184b862ea1f8db83f629eaf4ecc121422cbb660951f4"
+    },
+    ".agents/skills/cpm-handover/SKILL.md": {
+      "strategy": "copy",
+      "sha256": "48714ab8fb1142c0c6c228321bbb9e2179292e0bf46b79a10cbbc46d603401ca"
+    },
+    ".agents/skills/cpm-resume/SKILL.md": {
+      "strategy": "copy",
+      "sha256": "872fbb5c33d5924dba5924e9fb81d803139034137a98e79936b97a1e01f107a3"
+    },
+    ".agents/skills/cpm-update/SKILL.md": {
+      "strategy": "copy",
+      "sha256": "24674722d28e2a83630b5ab06c1826ecc91bf067c8606ebd7323a4975ce190f8"
+    },
+    "scripts/validate.mjs": {
+      "strategy": "copy",
+      "sha256": "f9c6b28498bbe511476f1d1c49a5cf2b203f7428e84f15e124b6019b22574aec"
+    },
+    ".github/workflows/cpm-check.yml": {
+      "strategy": "copy",
+      "sha256": "6196b651a7ee081d68e703da06df511bcc3276f0ee1fafa9814e680bd0762b46"
+    }
+  }
+}
